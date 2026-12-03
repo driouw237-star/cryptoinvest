@@ -1,0 +1,13 @@
+{
+  "name": "investr-tfxcrypto",
+  "version": "1.0.0",
+  "description": "Digital asset banking platform - user + admin SPAs",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "python -m http.server 3000",
+    "test": "node tests/unit/formatters.test.js ^&^& node tests/unit/validators.test.js ^&^& node tests/unit/models.test.js"
+  },
+  "keywords": ["crypto", "banking", "dashboard"],
+  "license": "UNLICENSED"
+}

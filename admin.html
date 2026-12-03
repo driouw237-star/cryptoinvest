@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investr-tfxCrypto · Admin Control Room</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  
+  <link rel="stylesheet" href="src/shared/css/styles.css">
+  <style>
+    /* Admin specific overrides */
+    .admin-shell { display: flex; height: 100vh; overflow: hidden; }
+    .sidebar { width: 260px; background: #fff; border-right: 1px solid var(--gm); display: flex; flex-direction: column; z-index: 100; transition: left .3s; }
+    .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+    .topbar { padding: 16px 28px; background: #fff; border-bottom: 1px solid var(--gm); display: flex; justify-content: space-between; align-items: center; }
+    .main { flex: 1; overflow-y: auto; padding: 28px; }
+    @media (max-width: 900px) {
+      .sidebar { position: fixed; left: -280px; height: 100vh; }
+      .sidebar.open { left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toast-wrap" id="toastWrap"></div>
+  <div class="modal-overlay" id="modalOverlay"><div class="modal" id="modalContent"></div></div>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="AdminApp.toggleSidebar(false)"></div>
+  <div id="appRoot"></div>
+
+  <!-- Shared Core -->
+  <script src="src/shared/js/constants.js"></script>
+  <script src="src/shared/js/storage.js"></script>
+  <script src="src/shared/js/utils.js"></script>
+  <script src="src/shared/js/formatters.js"></script>
+  <script src="src/shared/js/validators.js"></script>
+  <script src="src/shared/js/models.js"></script>
+  <script src="src/shared/js/icons.js"></script>
+  <script src="src/shared/js/toast.js"></script>
+  <script src="src/shared/js/modal.js"></script>
+  <script src="src/shared/js/db.js"></script>
+  <script src="src/shared/js/realtime-service.js"></script>
+  <script src="src/shared/js/audit-logger.js"></script>
+  <script src="src/shared/js/auth-service.js"></script>
+  <script src="src/shared/js/seed.js"></script>
+  <script src="src/shared/js/router.js"></script>
+
+  <!-- Admin UI MUST load before views to prevent "undefined" errors -->
+  <script src="src/admin/js/admin-ui.js"></script>
+
+  <!-- Admin Views -->
+  <script src="src/admin/js/admin-auth.js"></script>
+  <script src="src/admin/js/admin-dashboard.js"></script>
+  <script src="src/admin/js/admin-users.js"></script>
+  <script src="src/admin/js/admin-user-detail.js"></script>
+  <script src="src/admin/js/admin-withdrawals.js"></script>
+  <script src="src/admin/js/admin-kyc.js"></script>
+  <script src="src/admin/js/admin-transactions.js"></script>
+  <script src="src/admin/js/admin-investments.js"></script>
+  <script src="src/admin/js/admin-referrals.js"></script>
+  <script src="src/admin/js/admin-broadcasts.js"></script>
+  <script src="src/admin/js/admin-tickets.js"></script>
+  <script src="src/admin/js/admin-coins.js"></script>
+  <script src="src/admin/js/admin-settings.js"></script>
+  <script src="src/admin/js/admin-audit.js"></script>
+  <script src="src/admin/js/admin-health.js"></script>
+  <script src="src/admin/js/admin-team.js"></script>
+  <script src="src/admin/js/admin-approvals.js"></script>
+
+  <!-- Boot & Routes -->
+  <script src="src/admin/app.js"></script>
+  <script src="src/admin/routes.js"></script>
+</body>
+</html>

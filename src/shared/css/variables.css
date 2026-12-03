@@ -1,0 +1,24 @@
+:root {
+  --primary: #1A1F71;
+  --primary-light: #2A3099;
+  --navy: #0A0E2A;
+  --gold: #E8B04B;
+  --gold-light: #F5C842;
+  --platinum: #E6E9EF;
+  --platinum-light: #F7F9FC;
+  --success: #16A34A;
+  --error: #DC2626;
+  --warn: #D97706;
+  --bg: #F8FAFC;
+  --surf: #FFFFFF;
+  --gl: #F1F5F9;
+  --gm: #E2E8F0;
+  --tp: #0A0E2A;
+  --ts: #5B6478;
+  --tt: #94A3B8;
+  --sh1: 0 1px 2px 0 rgba(10,14,42,.05);
+  --sh2: 0 4px 12px -2px rgba(10,14,42,.08);
+  --sh3: 0 12px 24px -4px rgba(10,14,42,.10);
+  --sh4: 0 24px 48px -8px rgba(10,14,42,.14);
+  --card-radius: 20px;
+}

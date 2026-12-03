@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investr-tfxCrypto · Digital Asset Banking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="src/shared/css/styles.css">
+</head>
+<body>
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="App.toggleSidebar(false)"></div>
+
+  <div id="appRoot"></div>
+
+  <!-- Supabase SDK — must be loaded FIRST so window.supabase exists -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Runtime config — must be loaded SECOND so APP_CONFIG exists -->
+  <script src="src/shared/js/config.js"></script>
+
+  <!-- Shared Core -->
+  <script src="src/shared/js/constants.js"></script>
+  <script src="src/shared/js/storage.js"></script>
+  <script src="src/shared/js/utils.js"></script>
+  <script src="src/shared/js/formatters.js"></script>
+  <script src="src/shared/js/validators.js"></script>
+  <script src="src/shared/js/models.js"></script>
+  <script src="src/shared/js/icons.js"></script>
+  <script src="src/shared/js/toast.js"></script>
+  <script src="src/shared/js/modal.js"></script>
+
+  <!-- Backend: SDK wrapper → DB_LOCAL → DB_SUPABASE → DB dispatcher -->
+  <script src="src/shared/js/supabase-client.js"></script>
+  <script src="src/shared/js/db-local.js"></script>
+  <script src="src/shared/js/db-supabase.js"></script>
+  <script src="src/shared/js/db.js"></script>
+
+  <!-- Shared services -->
+  <script src="src/shared/js/realtime-service.js"></script>
+  <script src="src/shared/js/audit-logger.js"></script>
+  <script src="src/shared/js/auth-service.js"></script>
+  <script src="src/shared/js/seed.js"></script>
+  <script src="src/shared/js/router.js"></script>
+
+  <!-- User Views -->
+  <script src="src/user/js/auth.js"></script>
+  <script src="src/user/js/dashboard.js"></script>
+  <script src="src/user/js/markets.js"></script>
+  <script src="src/user/js/trade.js"></script>
+  <script src="src/user/js/wallet.js"></script>
+  <script src="src/user/js/deposit.js"></script>
+  <script src="src/user/js/withdraw.js"></script>
+  <script src="src/user/js/buy.js"></script>
+  <script src="src/user/js/invest.js"></script>
+  <script src="src/user/js/referral.js"></script>
+  <script src="src/user/js/earn.js"></script>
+  <script src="src/user/js/square.js"></script>
+  <script src="src/user/js/profile.js"></script>
+  <script src="src/user/js/support.js"></script>
+  <script src="src/user/js/notifications.js"></script>
+  <script src="src/user/js/price-simulation.js"></script>
+  <script src="src/user/js/payout-engine.js"></script>
+
+  <!-- App Boot & Routes (routes BEFORE app so UserRoutes exists at boot) -->
+  <script src="src/user/routes.js"></script>
+  <script src="src/user/app.js"></script>
+</body>
+</html>
